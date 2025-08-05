@@ -1,0 +1,33 @@
+[package]
+name = "kernel"
+version = "0.1.0"
+edition = "2021"
+authors = ["Akshat Singh"]
+description = "SimpleOS - Advanced cross-platform operating system kernel"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+bootloader = { version = "0.9", features = ["map_physical_memory"] }
+x86_64 = "0.14"
+volatile = "0.4"
+spin = "0.9"
+lazy_static = { version = "1.4", features = ["spin_no_std"] }
+linked_list_allocator = "0.10"
+bitflags = "2.4"
+conquer-once = { version = "0.4", default-features = false }
+crossbeam-queue = { version = "0.3", default-features = false, features = ["alloc"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+pc-keyboard = "0.7"
+pic8259 = "0.10"
+uart_16550 = "0.2"
+log = "0.4"
+acpi = { version = "4.1", default-features = false }
+aml = { version = "0.16", default-features = false }
+uefi = { version = "0.26", default-features = false }
+raw-cpuid = "11.0"
+numa = { version = "0.2", default-features = false }
+smoltcp = { version = "0.10", default-features = false, features = ["proto-ipv4", "proto-tcp", "proto-udp", "socket-tcp", "socket-udp"] }
+embedded-graphics = "0.8"
+fatfs = { version = "0.3", default-features = false }

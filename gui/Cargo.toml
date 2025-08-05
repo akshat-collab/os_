@@ -1,0 +1,17 @@
+[package]
+name = "gui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+spin = { workspace = true }
+lazy_static = { workspace = true }
+bitflags = { workspace = true }
+embedded-graphics = "0.8"
+tinybmp = "0.5"
+fontdue = "0.7"
+
+[features]
+default = ["framebuffer"]
+framebuffer = []
+hardware-accel = []

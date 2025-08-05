@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "kernel",
+    "gui"
+]
+
+[workspace.dependencies]
+# Common dependencies for all workspace members
+spin = "0.9"
+lazy_static = "1.4"
+bitflags = "2.4"
+linked_list_allocator = "0.10"
+
+[profile.dev]
+panic = "abort"
+opt-level = 0
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
